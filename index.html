@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GetGoozer — Official Merch Pre-Order</title>
-  <link rel="icon" type="image/png" href="images/logo.png" />
+  <title>GetGoozer — Limited Time Merch Drop</title>
+  <!-- Crisp Varsity Favicon + Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23122344'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23E84A27' stroke-width='3'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='40' fill='%23E84A27' stroke='%23FFFFFF' stroke-width='1.5'%3EG%3C/text%3E%3C/svg%3E" />
+  <link rel="alternate icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -34,7 +37,7 @@
     header {
       background-color: var(--navy);
       border-bottom: 3px solid var(--orange);
-      padding: 14px 24px;
+      padding: 10px 24px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -52,12 +55,11 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
       text-decoration: none;
     }
 
     .brand img {
-      height: 44px;
+      height: 82px;
       width: auto;
       display: block;
     }
@@ -107,7 +109,8 @@
     .hero p {
       max-width: 620px;
       margin: 0 auto 22px;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
+      font-weight: 600;
       color: #D7E0F0;
     }
 
@@ -341,6 +344,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
+      align-items: end;
       margin-bottom: 18px;
     }
 
@@ -356,10 +360,13 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #CBD5E8;
+      line-height: 1.25;
     }
 
     .field input {
-      padding: 12px 14px;
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
       border-radius: 8px;
       border: 1.5px solid rgba(255, 255, 255, 0.2);
       background: var(--white);
@@ -452,6 +459,11 @@
       color: var(--text-muted);
       font-size: 0.85rem;
     }
+
+    @media (max-width: 600px) {
+      .brand img { height: 64px; }
+      .nav-badge { font-size: 0.7rem; padding: 6px 10px; }
+    }
   </style>
 </head>
 <body>
@@ -466,9 +478,9 @@
   </header>
 
   <section class="hero">
-    <div class="hero-eyebrow">Limited Run Pre-Order</div>
-    <h1>GetGoozer Merch Drop</h1>
-    <p>Lock in your gear before we place our bulk order. Zero payment collected today—we'll reach out for Venmo/delivery once items arrive.</p>
+    <div class="hero-eyebrow">Official Pre-Order</div>
+    <h1>Limited Time Merch Drop</h1>
+    <p>Lock in your Goozer Gear Today.</p>
     <div class="hero-pills">
       <span>01. Select Your Gear</span>
       <span>02. Reserve Your Sizes</span>
@@ -497,12 +509,12 @@
           <input type="email" id="email" placeholder="you@example.com" required />
         </div>
         <div class="field">
-          <label for="phone">Phone Number (for pickup/Venmo) *</label>
-          <input type="tel" id="phone" placeholder="(555) 000-0000" required />
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" placeholder="(555) 000-0000 (for Venmo/pickup)" required />
         </div>
         <div class="field">
-          <label for="notes">Notes / Extra Sizes (Optional)</label>
-          <input type="text" id="notes" placeholder="e.g., Need 1 Polo in L and 1 in XL" />
+          <label for="notes">Notes / Extra Sizes</label>
+          <input type="text" id="notes" placeholder="e.g., 1 Polo in L + 1 in XL" />
         </div>
       </div>
 
@@ -528,10 +540,10 @@
 
     // 2. EDIT PRICES OR DESCRIPTIONS HERE IF NEEDED:
     const PRODUCTS = [
-      { id: 'cap',    num: '01', name: 'Rope Snapback Cap',         price: 28, image: 'images/cap.png',    hasSizes: false },
-      { id: 'polo',   num: '02', name: 'Dry Fit Waffle Polo',       price: 48, image: 'images/polo.png',   hasSizes: true  },
-      { id: 'qzip',   num: '03', name: 'Quarter Zip Waffle Pullover', price: 65, image: 'images/qzip.png', hasSizes: true  },
-      { id: 'beanie', num: '04', name: 'Pompom Beanie',             price: 24, image: 'images/beanie.png', hasSizes: false }
+      { id: 'cap',    num: '01', name: 'Rope Snapback Cap',           price: 28, image: 'images/cap.png',    hasSizes: false },
+      { id: 'polo',   num: '02', name: 'Dry Fit Waffle Polo',         price: 48, image: 'images/polo.png',   hasSizes: true  },
+      { id: 'qzip',   num: '03', name: 'Quarter Zip Waffle Pullover', price: 65, image: 'images/qzip.png',   hasSizes: true  },
+      { id: 'beanie', num: '04', name: 'Pompom Beanie',               price: 24, image: 'images/beanie.png', hasSizes: false }
     ];
 
     const SIZES = ['S', 'M', 'L', 'XL', '2XL'];
