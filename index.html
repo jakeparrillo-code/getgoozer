@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GetGoozer — Limited Time Merch Drop</title>
-
   <meta property="og:type" content="website" />
-<meta property="og:url" content="https://getgoozer.com/" />
-<meta property="og:title" content="GetGoozer — Limited Time Merch Drop" />
-<meta property="og:description" content="Lock in your Goozer Gear Today." />
-<meta property="og:image" content="https://getgoozer.com/images/logo.png" />
+  <meta property="og:url" content="https://getgoozer.com/" />
+  <meta property="og:title" content="GetGoozer — Limited Time Merch Drop" />
+  <meta property="og:description" content="Lock in your Goozer Gear Today." />
+  <meta property="og:image" content="https://getgoozer.com/images/logo.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23122344'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23E84A27' stroke-width='3'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='40' fill='%23E84A27' stroke='%23FFFFFF' stroke-width='1.5'%3EG%3C/text%3E%3C/svg%3E" />
   <link rel="alternate icon" type="image/png" href="images/logo.png" />
   <link rel="apple-touch-icon" href="images/logo.png" />
@@ -493,12 +492,13 @@
       color: var(--white);
       border: 2px solid var(--white);
       border-radius: 8px;
-      padding: 11px 20px;
+      padding: 11px 18px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
+      white-space: nowrap;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.1s ease;
     }
@@ -517,6 +517,7 @@
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
       transition: background 0.15s ease;
     }
@@ -541,6 +542,10 @@
         font-size: 0.65rem;
         padding: 6px 10px;
         letter-spacing: 0.02em;
+      }
+      .brag-btn {
+        font-size: 0.82rem;
+        padding: 11px 14px;
       }
     }
   </style>
@@ -781,7 +786,7 @@
       const previewEl = document.getElementById('bragPreview');
       if (previewEl) previewEl.textContent = getCurrentBragMessage();
       const bragBtn = document.getElementById('bragBtn');
-      if (bragBtn) bragBtn.textContent = 'Brag to the Group Chat 📱';
+      if (bragBtn) bragBtn.innerHTML = 'Brag to the Group Chat&nbsp;📱';
     }
 
     async function shareToGroupChat() {
@@ -794,7 +799,7 @@
             title: 'GetGoozer Merch Pre-Order',
             text: text
           });
-          bragBtn.textContent = 'Sent to the Boys! 🔥';
+          bragBtn.innerHTML = 'Sent to the Boys!&nbsp;🔥';
           return;
         } catch (err) {
           // User closed share sheet or unsupported—fall through to clipboard copy
@@ -803,7 +808,7 @@
 
       try {
         await navigator.clipboard.writeText(text);
-        bragBtn.textContent = 'Copied — Paste in Group Chat! 📋';
+        bragBtn.innerHTML = 'Copied — Paste in Group Chat!&nbsp;📋';
       } catch (err) {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -811,7 +816,7 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        bragBtn.textContent = 'Copied — Paste in Group Chat! 📋';
+        bragBtn.innerHTML = 'Copied — Paste in Group Chat!&nbsp;📋';
       }
     }
 
@@ -875,8 +880,8 @@
           <div class="brag-box">
             <div class="brag-preview" id="bragPreview">${getCurrentBragMessage()}</div>
             <div class="brag-actions">
-              <button type="button" class="brag-btn" id="bragBtn" onclick="shareToGroupChat()">Brag to the Group Chat 📱</button>
-              <button type="button" class="shuffle-btn" onclick="shuffleBrag()">Shuffle Trash Talk 🎲</button>
+              <button type="button" class="brag-btn" id="bragBtn" onclick="shareToGroupChat()">Brag to the Group Chat&nbsp;📱</button>
+              <button type="button" class="shuffle-btn" onclick="shuffleBrag()">Shuffle Trash Talk&nbsp;🎲</button>
             </div>
           </div>
         `;
