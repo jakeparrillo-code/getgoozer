@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GetGoozer — Limited Time Merch Drop</title>
-  <!-- Crisp Varsity Favicon + Apple Touch Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23122344'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23E84A27' stroke-width='3'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='40' fill='%23E84A27' stroke='%23FFFFFF' stroke-width='1.5'%3EG%3C/text%3E%3C/svg%3E" />
   <link rel="alternate icon" type="image/png" href="images/logo.png" />
   <link rel="apple-touch-icon" href="images/logo.png" />
@@ -56,12 +55,15 @@
       display: flex;
       align-items: center;
       text-decoration: none;
+      height: 84px;
+      overflow: hidden;
     }
 
     .brand img {
-      height: 82px;
+      height: 240px;
       width: auto;
       display: block;
+      margin-top: 6px;
     }
 
     .nav-badge {
@@ -431,26 +433,91 @@
     }
 
     .status-msg {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 8px;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 12px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       display: none;
     }
 
     .status-msg.success {
       display: block;
       background: #143d2b;
-      border: 1px solid #2ea36b;
+      border: 1.5px solid #2ea36b;
       color: #a7f3d0;
     }
 
     .status-msg.error {
       display: block;
       background: #4a1818;
-      border: 1px solid #e84a27;
+      border: 1.5px solid #e84a27;
       color: #fecaca;
+    }
+
+    /* Group Chat Brag Box */
+    .brag-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(167, 243, 208, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brag-preview {
+      background: rgba(11, 22, 44, 0.55);
+      border: 1px dashed rgba(167, 243, 208, 0.4);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      white-space: pre-line;
+    }
+
+    .brag-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brag-btn {
+      background: var(--orange);
+      color: var(--white);
+      border: 2px solid var(--white);
+      border-radius: 8px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .brag-btn:hover {
+      background: var(--orange-hover);
+      transform: translateY(-1px);
+    }
+
+    .shuffle-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .shuffle-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
     }
 
     footer {
@@ -461,7 +528,8 @@
     }
 
     @media (max-width: 600px) {
-      .brand img { height: 64px; }
+      .brand { height: 62px; }
+      .brand img { height: 175px; }
       .nav-badge { font-size: 0.7rem; padding: 6px 10px; }
     }
   </style>
@@ -535,10 +603,9 @@
   </footer>
 
   <script>
-    // 1. PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHLivXFq2ZnB25vIPdwi-IJPsHwgMbb6O6f6Utlmi2eIH2kYHhLuXrv7EzR2EOoZI/exec';
 
-    // 2. EDIT PRICES OR DESCRIPTIONS HERE IF NEEDED:
     const PRODUCTS = [
       { id: 'cap',    num: '01', name: 'Rope Snapback Cap',           price: 28, image: 'images/cap.png',    hasSizes: false },
       { id: 'polo',   num: '02', name: 'Dry Fit Waffle Polo',         price: 48, image: 'images/polo.png',   hasSizes: true  },
@@ -553,6 +620,17 @@
       qzip:   { qty: 0, size: 'L' },
       beanie: { qty: 0, size: 'One Size' }
     };
+
+    let lastOrderItemsText = '';
+    let bragIndex = 0;
+
+    const BRAG_TEMPLATES = [
+      (items) => `Boys, I officially secured the bag. Locked in my Goozer pre-order (${items}) for $0 upfront. Try not to look too jealous when I show up in this.\n\nGet yours before it closes: https://getgoozer.com`,
+      (items) => `PSA to the group chat: I just reserved ${items} from the Goozer drop. Zero dollars due today, maximum drip guaranteed. Step your game up fellas 👇\nhttps://getgoozer.com`,
+      (items) => `Hate to flex on a weekday, but my Goozer order is locked in (${items}). If you show up to the next hangout without Goozer gear that's on you:\nhttps://getgoozer.com`,
+      (items) => `Just secured ${items} on the GetGoozer drop without spending a dime today. Elite financial literacy. Don't get left behind boys:\nhttps://getgoozer.com`,
+      (items) => `Official announcement: I am now a Goozer guy (${items}). Lock yours in before they run out so we can all match like a D1 golf team:\nhttps://getgoozer.com`
+    ];
 
     const grid = document.getElementById('productGrid');
 
@@ -617,12 +695,64 @@
       document.getElementById('estTotal').textContent = `$${totalDollars}`;
     }
 
+    function buildOrderSummaryList() {
+      const lines = [];
+      if (state.cap.qty > 0)    lines.push(`${state.cap.qty}x Rope Snapback Cap`);
+      if (state.polo.qty > 0)   lines.push(`${state.polo.qty}x Dry Fit Waffle Polo (${state.polo.size})`);
+      if (state.qzip.qty > 0)   lines.push(`${state.qzip.qty}x Quarter Zip Pullover (${state.qzip.size})`);
+      if (state.beanie.qty > 0) lines.push(`${state.beanie.qty}x Pompom Beanie`);
+      return lines.join(', ');
+    }
+
+    function getCurrentBragMessage() {
+      return BRAG_TEMPLATES[bragIndex](lastOrderItemsText);
+    }
+
+    function shuffleBrag() {
+      bragIndex = (bragIndex + 1) % BRAG_TEMPLATES.length;
+      const previewEl = document.getElementById('bragPreview');
+      if (previewEl) previewEl.textContent = getCurrentBragMessage();
+      const bragBtn = document.getElementById('bragBtn');
+      if (bragBtn) bragBtn.textContent = 'Brag to the Group Chat 📱';
+    }
+
+    async function shareToGroupChat() {
+      const text = getCurrentBragMessage();
+      const bragBtn = document.getElementById('bragBtn');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'GetGoozer Merch Pre-Order',
+            text: text
+          });
+          bragBtn.textContent = 'Sent to the Boys! 🔥';
+          return;
+        } catch (err) {
+          // User closed share sheet or unsupported—fall through to clipboard copy
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        bragBtn.textContent = 'Copied — Paste in Group Chat! 📋';
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        bragBtn.textContent = 'Copied — Paste in Group Chat! 📋';
+      }
+    }
+
     document.getElementById('preorderForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const statusMsg = document.getElementById('statusMsg');
       const submitBtn = document.getElementById('submitBtn');
       statusMsg.className = 'status-msg';
-      statusMsg.textContent = '';
+      statusMsg.innerHTML = '';
 
       const totalQty = state.cap.qty + state.polo.qty + state.qzip.qty + state.beanie.qty;
       if (totalQty === 0) {
@@ -657,6 +787,9 @@
         notes: document.getElementById('notes').value.trim()
       };
 
+      lastOrderItemsText = buildOrderSummaryList();
+      bragIndex = Math.floor(Math.random() * BRAG_TEMPLATES.length);
+
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submitting...';
 
@@ -669,7 +802,17 @@
         });
 
         statusMsg.className = 'status-msg success';
-        statusMsg.textContent = `Pre-order locked in for ${payload.fullName}! No payment is due today—we'll reach out when your gear is ready.`;
+        statusMsg.innerHTML = `
+          <div>Pre-order locked in for ${payload.fullName}! No payment is due today—we'll reach out when your gear is ready.</div>
+          <div class="brag-box">
+            <div class="brag-preview" id="bragPreview">${getCurrentBragMessage()}</div>
+            <div class="brag-actions">
+              <button type="button" class="brag-btn" id="bragBtn" onclick="shareToGroupChat()">Brag to the Group Chat 📱</button>
+              <button type="button" class="shuffle-btn" onclick="shuffleBrag()">Shuffle Trash Talk 🎲</button>
+            </div>
+          </div>
+        `;
+
         document.getElementById('preorderForm').reset();
         Object.keys(state).forEach(k => state[k].qty = 0);
         renderProducts();
