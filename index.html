@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GetGoozer — Official Merch Pre-Order</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #122344;
+      --navy-dark: #0b162c;
+      --orange: #E84A27;
+      --orange-hover: #cf3d1d;
+      --white: #FFFFFF;
+      --bg-light: #F4F6FA;
+      --border: #DCE2EE;
+      --text-main: #122344;
+      --text-muted: #52607A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--navy);
+      border-bottom: 3px solid var(--orange);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-badge {
+      background-color: var(--orange);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--white);
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 52px 20px 60px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Alfa Slab One', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: 3px 3px 0px var(--orange);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 22px;
+      font-size: 1.05rem;
+      color: #D7E0F0;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hero-pills span {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: -28px auto 64px;
+      padding: 0 20px;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 22px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(18, 35, 68, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(18, 35, 68, 0.11);
+    }
+
+    .card.selected {
+      border: 2px solid var(--orange);
+    }
+
+    .card-img-wrap {
+      background: var(--white);
+      aspect-ratio: 1 / 1;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .item-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--orange);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .card-price {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .size-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      flex: 1;
+      min-width: 38px;
+      padding: 6px 4px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .size-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .one-size-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-light);
+      padding: 6px 10px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-light);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .qty-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stepper button {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stepper button:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .stepper span {
+      min-width: 18px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* Checkout / Reservation Panel */
+    .order-panel {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 16px;
+      border-top: 4px solid var(--orange);
+      padding: 28px;
+      box-shadow: 0 14px 36px rgba(18, 35, 68, 0.18);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .panel-header h2 {
+      font-family: 'Alfa Slab One', Georgia, serif;
+      font-weight: 400;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .summary-pill {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .summary-pill strong {
+      color: var(--orange);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #CBD5E8;
+    }
+
+    .field input {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+
+    .confirm-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #D7E0F0;
+      cursor: pointer;
+    }
+
+    .checkbox-wrap input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--orange);
+    }
+
+    .submit-btn {
+      background: var(--orange);
+      color: var(--white);
+      border: 2px solid var(--white);
+      border-radius: 10px;
+      padding: 14px 28px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--orange-hover);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: #143d2b;
+      border: 1px solid #2ea36b;
+      color: #a7f3d0;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: #4a1818;
+      border: 1px solid #e84a27;
+      color: #fecaca;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <img src="images/logo.png" alt="GetGoozer Logo" />
+      </a>
+      <span class="nav-badge">No Payment Due Today — Reserve Now</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Limited Run Pre-Order</div>
+    <h1>GetGoozer Merch Drop</h1>
+    <p>Lock in your gear before we place our bulk order. Zero payment collected today—we'll reach out for Venmo/delivery once items arrive.</p>
+    <div class="hero-pills">
+      <span>01. Select Your Gear</span>
+      <span>02. Reserve Your Sizes</span>
+      <span>03. Pay Later on Delivery</span>
+    </div>
+  </section>
+
+  <main>
+    <div class="product-grid" id="productGrid"></div>
+
+    <form class="order-panel" id="preorderForm">
+      <div class="panel-header">
+        <h2>Secure Your Pre-Order</h2>
+        <div class="summary-pill">
+          Selected: <strong id="totalItems">0 items</strong> &nbsp;|&nbsp; Est. Total: <strong id="estTotal">$0</strong>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" placeholder="Jake Parrillo" required />
+        </div>
+        <div class="field">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number (for pickup/Venmo) *</label>
+          <input type="tel" id="phone" placeholder="(555) 000-0000" required />
+        </div>
+        <div class="field">
+          <label for="notes">Notes / Extra Sizes (Optional)</label>
+          <input type="text" id="notes" placeholder="e.g., Need 1 Polo in L and 1 in XL" />
+        </div>
+      </div>
+
+      <div class="confirm-row">
+        <label class="checkbox-wrap">
+          <input type="checkbox" id="ackCheck" required />
+          <span>I understand this is a pre-order reservation and no money is collected today.</span>
+        </label>
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Pre-Order →</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </form>
+  </main>
+
+  <footer>
+    &copy; 2026 GetGoozer &bull; Pre-Order Reservation Portal
+  </footer>
+
+  <script>
+    // 1. PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHLivXFq2ZnB25vIPdwi-IJPsHwgMbb6O6f6Utlmi2eIH2kYHhLuXrv7EzR2EOoZI/exec';
+
+    // 2. EDIT PRICES OR DESCRIPTIONS HERE IF NEEDED:
+    const PRODUCTS = [
+      { id: 'cap',    num: '01', name: 'Rope Snapback Cap',         price: 28, image: 'images/cap.png',    hasSizes: false },
+      { id: 'polo',   num: '02', name: 'Dry Fit Waffle Polo',       price: 48, image: 'images/polo.png',   hasSizes: true  },
+      { id: 'qzip',   num: '03', name: 'Quarter Zip Waffle Pullover', price: 65, image: 'images/qzip.png', hasSizes: true  },
+      { id: 'beanie', num: '04', name: 'Pompom Beanie',             price: 24, image: 'images/beanie.png', hasSizes: false }
+    ];
+
+    const SIZES = ['S', 'M', 'L', 'XL', '2XL'];
+    const state = {
+      cap:    { qty: 0, size: 'One Size' },
+      polo:   { qty: 0, size: 'L' },
+      qzip:   { qty: 0, size: 'L' },
+      beanie: { qty: 0, size: 'One Size' }
+    };
+
+    const grid = document.getElementById('productGrid');
+
+    function renderProducts() {
+      grid.innerHTML = PRODUCTS.map(p => {
+        const item = state[p.id];
+        const sizeControl = p.hasSizes
+          ? `<div class="size-row">${SIZES.map(s => `
+              <button type="button" class="size-btn ${item.size === s ? 'active' : ''}"
+                onclick="setSize('${p.id}', '${s}')">${s}</button>`).join('')}
+             </div>`
+          : `<div class="one-size-tag">ONE SIZE FITS ALL</div>`;
+
+        return `
+          <div class="card ${item.qty > 0 ? 'selected' : ''}">
+            <div class="card-img-wrap">
+              <img src="${p.image}" alt="${p.name}" />
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="item-num">Item ${p.num}</div>
+                <div class="card-title">${p.name}</div>
+                <div class="card-price">Est. $${p.price} &bull; Pay on delivery</div>
+              </div>
+              <div class="controls">
+                ${sizeControl}
+                <div class="qty-row">
+                  <span class="qty-label">Quantity</span>
+                  <div class="stepper">
+                    <button type="button" onclick="updateQty('${p.id}', -1)">−</button>
+                    <span>${item.qty}</span>
+                    <button type="button" onclick="updateQty('${p.id}', 1)">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateSummary();
+    }
+
+    function setSize(id, size) {
+      state[id].size = size;
+      renderProducts();
+    }
+
+    function updateQty(id, delta) {
+      state[id].qty = Math.max(0, Math.min(20, state[id].qty + delta));
+      renderProducts();
+    }
+
+    function updateSummary() {
+      let totalQty = 0;
+      let totalDollars = 0;
+      PRODUCTS.forEach(p => {
+        totalQty += state[p.id].qty;
+        totalDollars += state[p.id].qty * p.price;
+      });
+      document.getElementById('totalItems').textContent = `${totalQty} item${totalQty === 1 ? '' : 's'}`;
+      document.getElementById('estTotal').textContent = `$${totalDollars}`;
+    }
+
+    document.getElementById('preorderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusMsg = document.getElementById('statusMsg');
+      const submitBtn = document.getElementById('submitBtn');
+      statusMsg.className = 'status-msg';
+      statusMsg.textContent = '';
+
+      const totalQty = state.cap.qty + state.polo.qty + state.qzip.qty + state.beanie.qty;
+      if (totalQty === 0) {
+        statusMsg.className = 'status-msg error';
+        statusMsg.textContent = 'Please select a quantity of at least 1 merch item before submitting.';
+        return;
+      }
+
+      if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+        statusMsg.className = 'status-msg error';
+        statusMsg.textContent = 'Setup incomplete: paste your Google Apps Script Web App URL into SCRIPT_URL in index.html.';
+        return;
+      }
+
+      const estTotal =
+        state.cap.qty * 28 +
+        state.polo.qty * 48 +
+        state.qzip.qty * 65 +
+        state.beanie.qty * 24;
+
+      const payload = {
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        capQty: state.cap.qty,
+        poloSize: state.polo.qty > 0 ? state.polo.size : '',
+        poloQty: state.polo.qty,
+        qzipSize: state.qzip.qty > 0 ? state.qzip.size : '',
+        qzipQty: state.qzip.qty,
+        beanieQty: state.beanie.qty,
+        estimatedTotal: estTotal,
+        notes: document.getElementById('notes').value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        statusMsg.className = 'status-msg success';
+        statusMsg.textContent = `Pre-order locked in for ${payload.fullName}! No payment is due today—we'll reach out when your gear is ready.`;
+        document.getElementById('preorderForm').reset();
+        Object.keys(state).forEach(k => state[k].qty = 0);
+        renderProducts();
+      } catch (err) {
+        statusMsg.className = 'status-msg error';
+        statusMsg.textContent = 'Something went wrong submitting your pre-order. Please try again.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Pre-Order →';
+      }
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
